@@ -1,0 +1,176 @@
+@charset "UTF-8";
+/* 原有样式（保留不变） */
+/* 新增：成绩疑问页+教师端通用样式 */
+/* 1. 全局样式重置 - 解决布局塌陷 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html, body {
+    height: 100%;
+    font-family: 'Microsoft YaHei', sans-serif;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* 2. 页眉样式 - 教师端通用 */
+.header-bar {
+    background: linear-gradient(135deg, #165DFF 0%, #0F48CC 100%);
+    padding: 12px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: white;
+    box-shadow: 0 4px 15px rgba(22, 93, 255, 0.2);
+    height: 80px;
+    line-height: 1;
+    position: relative;
+    z-index: 10;
+}
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.header-logo img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+}
+.header-title {
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: 0.5px;
+}
+.header-welcome {
+    font-size: 16px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.95);
+}
+.header-welcome span {
+    color: #f0f8ff;
+    font-weight: 500;
+}
+
+/* 3. 容器布局 - 适配页眉高度，铺满页面 */
+.container-fluid {
+    height: calc(100% - 80px); /* 减去页眉高度 */
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 左侧菜单 - 清空默认间距 */
+        .col-md-2.bg-dark {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            padding: 0 !important;
+            background-color: #212529 !important;
+        }
+        .bg-primary.text-center {
+            padding: 1rem; /* 减少padding，避免空白 */
+            margin: 0 !important;
+            background-color: #165DFF !important;
+        }
+        .nav.flex-column {
+            flex: 1;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+        .menu-item {
+            color: #e9ecef !important;
+            padding: 1rem 1.5rem;
+            border-left: 3px solid transparent;
+            transition: all 0.2s ease;
+        }
+        .menu-item:hover {
+            background-color: #343a40;
+            border-left-color: #165DFF;
+            color: #ffffff !important;
+        }
+
+/* 菜单标题栏样式 */
+.bg-primary.text-center {
+    padding: 1rem;
+    margin: 0 !important;
+    border-bottom: 1px solid #44484c;
+}
+
+/* 右侧内容 - 清空多余间距 */
+        .col-md-10.bg-light {
+            height: 100%;
+            padding: 2rem !important; /* 精准内边距，无空白 */
+            background-color: #f8f9fa !important;
+            overflow-y: auto; /* 内容超出滚动，不挤空白 */
+        }
+        .card {
+            margin-bottom: 1.5rem !important; /* 精准间距，无多余空白 */
+            border: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-radius: 8px;
+        }
+        .card-header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e9ecef;
+            padding: 1rem 1.5rem;
+            border-radius: 8px 8px 0 0 !important;
+            margin: 0 !important;
+        }
+        .card-body {
+            padding: 1.5rem;
+            margin: 0 !important; /* 清空默认margin */
+        }
+        .list-group-item {
+            padding: 1rem !important;
+            margin: 0 !important; /* 清空列表项默认间距 */
+            border: 0 !important; /* 清空边框，避免隐性空白 */
+        }
+/* ========== 退出登录样式（高权重写法） ========== */
+/* 多层级选择器提升权重：.bg-dark > .nav > .logout-item > .logout-link */
+.bg-dark .nav.flex-column .logout-item .logout-link {
+    color: #ff4757 !important;
+    font-weight: 600 !important;
+    font-size: 16px !important;
+    padding: 12px 16px !important;
+    margin-top: 20px !important;
+    border: 1px solid #ff4757 !important;
+    border-radius: 6px !important;
+    background-color: rgba(255, 71, 87, 0.1) !important;
+    transition: all 0.3s ease !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: calc(100% - 20px) !important; /* 适配菜单内边距 */
+    margin-left: 10px !important;
+}
+
+.bg-dark .nav.flex-column .logout-item .logout-link:hover {
+    color: white !important;
+    background-color: #ff4757 !important;
+    border-color: #ff3742 !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 8px rgba(255, 71, 87, 0.2) !important;
+}
+
+.bg-dark .nav.flex-column .logout-item .logout-link i {
+    margin-right: 8px !important;
+}
+
+/* 菜单通用样式（高权重） */
+.bg-dark .nav.flex-column {
+    padding: 0 !important;
+    flex: 1 !important;
+}
+
+.bg-dark .nav.flex-column .nav-item {
+    margin-bottom: 4px !important;
+}
+
+.bg-dark .nav.flex-column .logout-item {
+    margin-top: 16px !important;
+}

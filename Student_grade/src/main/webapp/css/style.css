@@ -1,0 +1,65 @@
+/* 全局样式 */
+body {
+    font-family: "Microsoft YaHei", sans-serif;
+    margin: 0;
+    padding: 0;
+}
+        
+/* 菜单样式 */
+.menu-item {
+    display: block;
+    padding: 12px 20px;
+    color: #fff;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.menu-item:hover {
+    background-color: #495057;
+    color: #fff;
+    text-decoration: none;
+}
+
+.menu-item.active {
+    background-color: #0d6efd;
+    color: #fff !important;
+}
+
+/* 卡片样式 */
+.card {
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.card-header {
+    border-radius: 8px 8px 0 0 !important;
+    background-color: #0d6efd !important;
+    color: #fff;
+}
+
+/* 表单样式 */
+.form-control {
+    border-radius: 4px;
+    border: 1px solid #ced4da;
+}
+
+.btn {
+    border-radius: 4px;
+}
+
+/* 表格样式 */
+.table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.table th {
+    background-color: #f8f9fa;
+    font-weight: normal;
+}
+
+.table td, .table th {
+    border: 1px solid #dee2e6;
+    padding: 10px;
+}
